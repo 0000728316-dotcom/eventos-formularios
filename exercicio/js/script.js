@@ -90,6 +90,30 @@ bio.addEventListener('input', (event) => {
 
 // Escreva o código do Bloco 3 abaixo (você vai evoluí-lo no Bloco 4):
 
+const formInscricao = document.querySelector('#form-inscricao')
+const inputNome = document.querySelector('#input-nome')
+const inputEmail =  document.querySelector('#input-email')
+const mensForm = document.querySelector('#mensagem-formulario')
+
+formInscricao.addEventListener('submit',(event) =>{
+  event.preventDefault()
+
+  const nome = inputNome.value.trim();
+  const email = inputEmail.value.trim();
+    mensForm.textContent = `Inscrição confirmada para ${nome} ${email}`;
+  
+    if (nome == ''  || email === '' || !email.includes('@')) {
+      mensForm.textContent = 'Preencha nome e um e-mail válido!';
+      mensForm.classList.add('msg-erro');
+      return;
+    }
+    
+    mensForm.classList.add('msg-sucesso')
+    formInscricao.reset();
+})
+
+
+
 
 
 
@@ -109,3 +133,6 @@ bio.addEventListener('input', (event) => {
      • Aplique a classe "msg-sucesso" (removendo "msg-erro") em #mensagem-formulario.
      • Limpe os campos do formulário automaticamente usando form.reset().
    ========================================================================== */
+
+
+
